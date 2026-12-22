@@ -42,13 +42,9 @@ img { display: block; max-width: 100%; }
   transition: background 0.3s;
 }
 .nav.scrolled { background: rgba(20, 20, 22, 0.9); }
-.nav-logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-brand); font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
-.nav-logo b, .footer-brand b { color: var(--blue-soft); }
-.logo-wave { display: flex; align-items: center; gap: 2px; height: 18px; }
-.logo-wave i { width: 2px; background: var(--blue-soft); border-radius: 1px; }
-.logo-wave i:nth-child(1) { height: 40%; } .logo-wave i:nth-child(2) { height: 80%; }
-.logo-wave i:nth-child(3) { height: 100%; } .logo-wave i:nth-child(4) { height: 60%; }
-.logo-wave i:nth-child(5) { height: 30%; }
+.nav-logo { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.nav-logo img { height: 18px; width: auto; }
+.footer-brand b { color: var(--blue-soft); }
 .nav-menu { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: 36px; }
 .nav-menu a { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; transition: opacity 0.2s; }
 .nav-menu a:hover { opacity: 1; }
@@ -86,7 +82,7 @@ img { display: block; max-width: 100%; }
 .intro-eq {
   position: absolute; bottom: 112px; left: 50%; transform: translateX(-50%);
   display: flex; gap: 5px; align-items: flex-end; height: 28px;
-  opacity: 0; animation: fadeIn 1s 2.7s forwards;
+  opacity: 0; animation: fadeIn 1s 3.4s forwards;
 }
 .intro-eq span {
   width: 4px; height: 100%; background: var(--blue-soft); border-radius: 2px;
@@ -102,9 +98,11 @@ img { display: block; max-width: 100%; }
   color: rgba(255, 255, 255, 0.82); letter-spacing: 0.01em;
   opacity: 0; transform: translateY(16px); animation: rise 1s 0.3s forwards;
 }
-/* 등장 순서: 슬로건(0.3초) → 로고(1.5초) → 이퀄라이저·버튼(2.7초) */
-.intro-logo { margin-top: clamp(20px, 3vh, 36px); opacity: 0; animation: logoIn 1.2s 1.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
-.intro-logo img { width: min(560px, 76vw, 68vh); height: auto; margin: 0 auto; }
+/* 등장 순서: 슬로건(0.3초) → STAGE PLUS(1.5초) → SOUNDLAB(2.4초) → 이퀄라이저·버튼(3.4초) */
+.intro-logo { width: min(480px, 72vw, 56vh); margin: clamp(18px, 3vh, 32px) auto 0; }
+.intro-logo img { width: 100%; height: auto; opacity: 0; animation: logoIn 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.intro-logo .logo-stage { animation-delay: 1.5s; }
+.intro-logo .logo-lab { animation-delay: 2.4s; margin-top: 4.5%; }
 @keyframes logoIn {
   from { opacity: 0; transform: translateY(28px) scale(0.94); filter: blur(14px); }
   to { opacity: 1; transform: none; filter: blur(0); }
@@ -114,7 +112,7 @@ img { display: block; max-width: 100%; }
   position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%);
   font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
   padding: 12px 26px; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 999px;
-  opacity: 0; animation: fadeIn 1s 2.7s forwards; transition: background 0.2s, color 0.2s;
+  opacity: 0; animation: fadeIn 1s 3.4s forwards; transition: background 0.2s, color 0.2s;
 }
 .scroll-down:hover { background: #fff; color: #000; }
 @keyframes fadeIn { to { opacity: 1; } }
@@ -266,7 +264,10 @@ img { display: block; max-width: 100%; }
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 1200px) { .disco-grid { grid-template-columns: repeat(6, 1fr); } }
+@media (max-height: 720px) { .intro-text { padding-bottom: 56px; } }
 @media (max-width: 900px) {
+  .nav-logo { gap: 9px; }
+  .nav-logo img { height: 15px; }
   .disco-grid { grid-template-columns: repeat(4, 1fr); }
   .br-pc { display: none; }
 }

@@ -37,7 +37,7 @@
   const placePluses = () => {
     const origin = plusCanvas.getBoundingClientRect();
     const pad = W < 700 ? 14 : 28;
-    const keepOut = [".intro-slogan", ".intro-logo img", ".intro-eq", ".scroll-down"].map((s) => {
+    const keepOut = [".intro-slogan", ".intro-logo", ".intro-eq", ".scroll-down"].map((s) => {
       const r = $(s).getBoundingClientRect();
       return { l: r.left - origin.left - pad, r: r.right - origin.left + pad, t: r.top - origin.top - pad, b: r.bottom - origin.top + pad };
     });
