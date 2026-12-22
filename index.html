@@ -3,107 +3,166 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>STARTY — Music Portfolio</title>
-  <meta name="description" content="STARTY 음악 포트폴리오" />
+  <title>StagePlus+ SoundLab — Studio precision, Stage emotion</title>
+  <meta name="description" content="StagePlus+ SoundLab — 아티스트의 스테이지에 감동을 더하다." />
+  <meta property="og:title" content="StagePlus+ SoundLab" />
+  <meta property="og:description" content="Studio precision, Stage emotion" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <header class="nav">
-    <a href="#top" class="logo">STARTY</a>
-    <nav>
-      <a href="#music">Music</a>
-      <a href="#about">About</a>
-      <a href="#video">Video</a>
-      <a href="#contact">Contact</a>
+  <!-- NAV -->
+  <header class="nav" id="nav">
+    <a href="#intro" class="nav-logo" aria-label="StagePlus+ SoundLab 홈">
+      <span class="logo-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span>StagePlus<b>+</b></span>
+    </a>
+    <nav class="nav-menu" id="nav-menu">
+      <a href="#philosophy">Philosophy</a>
+      <a href="#discography">Discography</a>
+      <a href="#contact" class="nav-contact-mobile">Contact</a>
     </nav>
+    <a href="#contact" class="nav-cta">Contact us</a>
+    <button class="nav-burger" id="nav-burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
   </header>
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <div class="hero-bg" aria-hidden="true"></div>
-      <div class="hero-content">
-        <p class="eyebrow">Producer · Composer · Artist</p>
-        <h1>STARTY</h1>
-        <p class="tagline">소리로 장면을 만드는 사람</p>
-        <div class="hero-actions">
-          <a href="#music" class="btn btn-primary">음악 듣기</a>
-          <a href="#contact" class="btn btn-ghost">작업 문의</a>
-        </div>
+  <main>
+    <!-- INTRO -->
+    <section class="intro" id="intro">
+      <div class="intro-glow" aria-hidden="true"></div>
+      <canvas class="intro-wave" id="intro-wave" aria-hidden="true"></canvas>
+      <div class="intro-text">
+        <p class="intro-slogan">Studio precision, Stage emotion</p>
+        <h1 class="intro-title">StagePlus<span>+</span> SoundLab</h1>
       </div>
-      <div class="eq" aria-hidden="true">
+      <div class="intro-eq" aria-hidden="true">
         <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
+      <a href="#philosophy" class="scroll-down">Scroll down</a>
     </section>
 
-    <!-- MUSIC -->
-    <section id="music" class="section">
-      <div class="section-head">
-        <h2>Music</h2>
-        <p>최근 작업물</p>
+    <!-- PHILOSOPHY -->
+    <section class="philosophy" id="philosophy">
+      <div class="container">
+        <p class="eyebrow reveal">Philosophy</p>
+        <h2 class="philosophy-title reveal">아티스트의 스테이지에<br />감동을 더하다.</h2>
+        <div class="philosophy-body">
+          <article class="reveal">
+            <span class="num">01</span>
+            <p>StagePlus+는 한 곡에 담긴 감정과 이야기가<br class="br-pc" />
+            듣는 이에게 온전히 닿기를 바라는 마음에서 시작되었습니다.</p>
+          </article>
+          <article class="reveal">
+            <span class="num">02</span>
+            <p>때로는 첫 소절 직전의 짧은 숨이 노래가 끝난 뒤에도 오래 남습니다.<br class="br-pc" />
+            그런 순간을 놓치지 않기 위해 곡을 만든 이의 이야기를 먼저 듣습니다.</p>
+          </article>
+          <article class="reveal">
+            <span class="num">03</span>
+            <p>무엇을 더하고 무엇을 그대로 남길지,<br class="br-pc" />
+            우리는 그 곡만의 색이 가장 선명하게 드러나는 쪽을 택합니다.</p>
+          </article>
+        </div>
       </div>
-      <ul class="tracks" id="track-list"></ul>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="section about">
-      <div class="about-photo" aria-hidden="true"></div>
-      <div class="about-text">
-        <h2>About</h2>
-        <p>
-          여기에 아티스트 소개를 적어주세요. 어떤 음악을 만드는지, 어떤 영향을 받았는지,
-          지금 무엇에 집중하고 있는지 2~3문장 정도면 충분해요.
-        </p>
-        <ul class="tags">
-          <li>Lo-fi</li><li>R&amp;B</li><li>Electronic</li><li>Film Score</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- VIDEO -->
-    <section id="video" class="section">
-      <div class="section-head">
-        <h2>Video</h2>
-        <p>라이브 · 뮤직비디오</p>
-      </div>
-      <div class="video-grid">
-        <!-- YouTube 영상 ID를 data-id에 넣으면 자동으로 임베드됩니다 -->
-        <div class="video" data-id=""></div>
-        <div class="video" data-id=""></div>
+    <!-- DISCOGRAPHY -->
+    <section class="discography" id="discography">
+      <div class="container wide">
+        <h2 class="section-title reveal">Discography</h2>
+        <div class="year-tabs" id="year-tabs" role="tablist" aria-label="연도 선택"></div>
+        <ul class="disco-grid" id="disco-grid"></ul>
+        <p class="disco-empty" id="disco-empty" hidden>작업물이 곧 업데이트됩니다.</p>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section id="contact" class="section contact">
-      <h2>Let's make something.</h2>
-      <p>작업 의뢰, 협업, 공연 문의는 아래로 연락주세요.</p>
-      <a class="btn btn-primary" href="mailto:hello@example.com">hello@example.com</a>
-      <div class="socials">
-        <a href="#" target="_blank" rel="noopener">Instagram</a>
-        <a href="#" target="_blank" rel="noopener">YouTube</a>
-        <a href="#" target="_blank" rel="noopener">SoundCloud</a>
-        <a href="#" target="_blank" rel="noopener">Spotify</a>
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2 class="section-title reveal">Contact</h2>
+        <p class="contact-lead reveal">작업 의뢰와 협업 문의를 남겨 주시면 확인 후 연락드리겠습니다.</p>
+
+        <form class="contact-form" id="contact-form" novalidate>
+          <fieldset class="form-step reveal">
+            <legend><span class="step-num">01.</span> 의뢰하시는 분을 소개해 주세요.<small>Please introduce yourself.</small></legend>
+            <div class="form-grid">
+              <label class="field">
+                <span>회사명 / 아티스트명 <em>Company / Artist Name</em></span>
+                <input type="text" name="company" placeholder="회사명 또는 아티스트명을 적어 주세요." />
+              </label>
+              <label class="field">
+                <span>의뢰자 성함 <i>*</i> <em>Your Name</em></span>
+                <input type="text" name="name" required placeholder="의뢰자님의 성함을 입력해 주세요." />
+              </label>
+              <label class="field">
+                <span>이메일 <i>*</i> <em>E-mail</em></span>
+                <input type="email" name="email" required placeholder="회신받으실 이메일을 입력해 주세요." />
+              </label>
+              <label class="field">
+                <span>연락처 <em>Phone Number</em></span>
+                <input type="tel" name="phone" placeholder="연락 가능한 번호를 입력해 주세요." />
+              </label>
+            </div>
+          </fieldset>
+
+          <fieldset class="form-step reveal">
+            <legend><span class="step-num">02.</span> 어떤 작업이 필요하신가요?<small>What can we help you with?</small></legend>
+            <div class="chips" id="service-chips">
+              <label><input type="checkbox" name="service" value="믹싱" /><span>Mixing</span></label>
+              <label><input type="checkbox" name="service" value="마스터링" /><span>Mastering</span></label>
+              <label><input type="checkbox" name="service" value="레코딩" /><span>Recording</span></label>
+              <label><input type="checkbox" name="service" value="에디팅" /><span>Editing</span></label>
+              <label><input type="checkbox" name="service" value="기타" /><span>Etc.</span></label>
+            </div>
+            <div class="form-grid">
+              <label class="field full">
+                <span>곡 / 레퍼런스 링크 <em>Reference Link</em></span>
+                <input type="url" name="link" placeholder="데모 또는 레퍼런스 곡 링크가 있다면 적어 주세요." />
+              </label>
+              <label class="field full">
+                <span>문의 내용 <i>*</i> <em>Message</em></span>
+                <textarea name="message" rows="6" required placeholder="곡 수, 희망 일정, 예산 등 자유롭게 적어 주세요."></textarea>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-foot reveal">
+            <label class="agree">
+              <input type="checkbox" name="agree" required />
+              <span>문의 응대를 위한 개인정보(성함, 이메일, 연락처) 수집 및 이용에 동의합니다.</span>
+            </label>
+            <button type="submit" class="btn-submit">문의 보내기</button>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
       </div>
     </section>
   </main>
 
-  <footer class="footer">© <span id="year"></span> STARTY. All rights reserved.</footer>
-
-  <!-- 하단 고정 플레이어 -->
-  <div class="player" id="player" hidden>
-    <button class="player-btn" id="player-toggle" aria-label="재생/일시정지">▶</button>
-    <div class="player-info">
-      <strong id="player-title">—</strong>
-      <div class="progress" id="player-progress"><div class="progress-fill" id="player-fill"></div></div>
+  <footer class="footer">
+    <div class="container wide footer-inner">
+      <div>
+        <strong class="footer-brand">StagePlus<b>+</b> SoundLab</strong>
+        <p class="footer-slogan">Studio precision, Stage emotion</p>
+      </div>
+      <div class="footer-links" id="footer-links"></div>
     </div>
-    <span class="player-time" id="player-time">0:00</span>
-  </div>
-  <audio id="audio" preload="none"></audio>
+    <p class="footer-copy">© <span id="year"></span> StagePlus+ SoundLab. All rights reserved.</p>
+  </footer>
 
-  <script src="js/tracks.js"></script>
+  <a href="#intro" class="to-top" id="to-top" aria-label="맨 위로">
+    <svg viewBox="0 0 100 100" class="to-top-ring" aria-hidden="true">
+      <defs><path id="circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
+      <text><textPath href="#circle" textLength="234" lengthAdjust="spacing">STAGEPLUS+ · SOUNDLAB · </textPath></text>
+    </svg>
+    <span class="to-top-arrow">↑</span>
+  </a>
+
+  <script src="js/config.js"></script>
+  <script src="js/discography.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
