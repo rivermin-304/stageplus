@@ -7,9 +7,12 @@
   /* ---------- NAV ---------- */
   const nav = $("#nav");
   const burger = $("#nav-burger");
+  const toTop = $("#to-top");
   const onScroll = () => {
     nav.classList.toggle("scrolled", window.scrollY > 40);
-    $("#to-top").classList.toggle("show", window.scrollY > window.innerHeight * 0.6);
+    toTop.classList.toggle("show", window.scrollY > window.innerHeight * 0.6);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    toTop.style.setProperty("--p", max > 0 ? Math.min(1, window.scrollY / max).toFixed(3) : 0);
   };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();

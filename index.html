@@ -153,12 +153,10 @@
     <p class="footer-copy">© <span id="year"></span> StagePlus+ SoundLab. All rights reserved.</p>
   </footer>
 
+  <!-- 위로가기: 스크롤할수록 차오르는 레벨미터, 마우스를 올리면 화살표 -->
   <a href="#intro" class="to-top" id="to-top" aria-label="맨 위로">
-    <svg viewBox="0 0 100 100" class="to-top-ring" aria-hidden="true">
-      <defs><path id="circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
-      <text><textPath href="#circle" textLength="234" lengthAdjust="spacing">STAGEPLUS+ · SOUNDLAB · </textPath></text>
-    </svg>
-    <span class="to-top-arrow">↑</span>
+    <span class="to-top-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <svg class="to-top-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" /></svg>
   </a>
 
   <script src="js/config.js"></script>
