@@ -26,6 +26,7 @@ a { color: inherit; text-decoration: none; }
 ul { list-style: none; }
 button, input, textarea { font: inherit; color: inherit; }
 img { display: block; max-width: 100%; }
+main { -webkit-tap-highlight-color: transparent; }
 
 .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 .container.wide { max-width: 1440px; }
@@ -172,8 +173,13 @@ img { display: block; max-width: 100%; }
 .disco-info .artist { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.85); }
 .disco-info .album-title { font-size: clamp(13px, 1.1vw, 16px); font-weight: 700; line-height: 1.35; }
 .disco-info .date { font-size: 12px; color: rgba(255, 255, 255, 0.7); }
-.disco-card:hover figure, .disco-card:focus-visible figure, .disco-card.touched figure { filter: blur(6px) brightness(0.55); transform: scale(1.06); }
-.disco-card:hover .disco-info, .disco-card:focus-visible .disco-info, .disco-card.touched .disco-info { opacity: 1; }
+.disco-card:focus-visible figure, .disco-card.touched figure { filter: blur(6px) brightness(0.55); transform: scale(1.06); }
+.disco-card:focus-visible .disco-info, .disco-card.touched .disco-info { opacity: 1; }
+/* 터치 기기는 탭한 뒤에도 hover가 남아 정보가 안 닫히므로, 마우스가 있는 기기에만 적용 */
+@media (hover: hover) {
+  .disco-card:hover figure { filter: blur(6px) brightness(0.55); transform: scale(1.06); }
+  .disco-card:hover .disco-info { opacity: 1; }
+}
 .disco-empty { text-align: center; color: var(--muted); padding: 60px 0; }
 
 /* ---------- CONTACT ---------- */

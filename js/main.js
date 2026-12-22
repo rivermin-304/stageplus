@@ -161,15 +161,17 @@
     grid.appendChild(li);
   });
 
-  // 터치 기기: 첫 탭은 정보 표시, 두 번째 탭에서 링크 이동
-  grid.addEventListener("click", (e) => {
+  // 터치 기기: 탭하면 정보 표시, 다시 탭하거나 바깥을 탭하면 닫힘 (링크가 있는 작업물은 두 번째 탭에서 링크로 이동)
+  // (아이폰 사파리는 document에 걸면 빈 곳 탭이 전달되지 않아 main에 연결)
+  $("main").addEventListener("click", (e) => {
+    if (!window.matchMedia("(hover: none)").matches) return;
     const card = e.target.closest(".disco-card");
-    if (!card || !window.matchMedia("(hover: none)").matches) return;
-    if (!card.classList.contains("touched")) {
-      e.preventDefault();
-      grid.querySelectorAll(".touched").forEach((c) => c.classList.remove("touched"));
-      card.classList.add("touched");
-    }
+    const wasOpen = card?.classList.contains("touched");
+    grid.querySelectorAll(".touched").forEach((c) => c.classList.remove("touched"));
+    if (!card) return;
+    if (wasOpen) { card.blur(); return; }
+    e.preventDefault();
+    card.classList.add("touched");
   });
 
   const filter = (year) => {
