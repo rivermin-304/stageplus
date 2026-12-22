@@ -28,13 +28,61 @@
   const canvas = $("#intro-wave");
   const ctx = canvas.getContext("2d");
   let W, H, dpr;
+
+  // 배경에서 은은하게 반짝이는 + 들 (글자·버튼 자리는 비워 둠)
+  const plusCanvas = $("#intro-plus");
+  const plusCtx = plusCanvas.getContext("2d");
+  let pluses = [];
+  const rand = (n) => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); };
+  const placePluses = () => {
+    const origin = plusCanvas.getBoundingClientRect();
+    const pad = W < 700 ? 14 : 28;
+    const keepOut = [".intro-slogan", ".intro-logo img", ".intro-eq", ".scroll-down"].map((s) => {
+      const r = $(s).getBoundingClientRect();
+      return { l: r.left - origin.left - pad, r: r.right - origin.left + pad, t: r.top - origin.top - pad, b: r.bottom - origin.top + pad };
+    });
+    const cell = W < 700 ? 46 : 62;
+    pluses = [];
+    for (let row = 0; row * cell < H; row++) {
+      for (let col = 0; col * cell < W; col++) {
+        const n = row * 101 + col + 1;
+        const x = (col + 0.15 + rand(n) * 0.7) * cell;
+        const y = (row + 0.15 + rand(n + 0.3) * 0.7) * cell;
+        if (keepOut.some((k) => x > k.l && x < k.r && y > k.t && y < k.b)) continue;
+        pluses.push({
+          x, y,
+          size: 3 + rand(n + 0.5) * 4,
+          max: 0.25 + rand(n + 0.7) * 0.4,
+          speed: 0.0007 + rand(n + 0.9) * 0.0011,
+          phase: rand(n + 0.2) * Math.PI * 2,
+        });
+      }
+    }
+  };
+  const drawPluses = (t) => {
+    plusCtx.clearRect(0, 0, W, H);
+    plusCtx.fillStyle = "#fff";
+    pluses.forEach((p) => {
+      const tw = 0.5 + 0.5 * Math.sin(t * p.speed + p.phase);
+      plusCtx.globalAlpha = p.max * (0.15 + 0.85 * tw * tw);
+      const th = p.size * 0.55;
+      plusCtx.fillRect(p.x - p.size, p.y - th / 2, p.size * 2, th);
+      plusCtx.fillRect(p.x - th / 2, p.y - p.size, th, p.size - th / 2);
+      plusCtx.fillRect(p.x - th / 2, p.y + th / 2, th, p.size - th / 2);
+    });
+    plusCtx.globalAlpha = 1;
+  };
+
   const resize = () => {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = canvas.clientWidth; H = canvas.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    plusCanvas.width = W * dpr; plusCanvas.height = H * dpr;
+    plusCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    placePluses();
+    if (reduceMotion) { draw(0); drawPluses(0); }
   };
-  resize();
   window.addEventListener("resize", resize);
 
   const draw = (t) => {
@@ -61,14 +109,16 @@
       ctx.fillRect(x, mid - h, 1.2, h * 2);
     }
   };
+  resize();
   let running = true;
-  const loop = (t) => { if (running) draw(t); requestAnimationFrame(loop); };
-  if (reduceMotion) draw(0); else requestAnimationFrame(loop);
+  const loop = (t) => { if (running) { draw(t); drawPluses(t); } requestAnimationFrame(loop); };
+  if (!reduceMotion) requestAnimationFrame(loop);
   new IntersectionObserver(([e]) => { running = e.isIntersecting; }).observe($("#intro"));
 
   /* ---------- DISCOGRAPHY ---------- */
   const grid = $("#disco-grid");
   const tabs = $("#year-tabs");
+  tabs.hidden = !cfg.showYearTabs;
   const years = [...new Set(works.map((w) => w.year))].sort((a, b) => b - a);
 
   const hue = (str) => [...str].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);

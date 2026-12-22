@@ -7,9 +7,9 @@
 ## 구성
 | 섹션 | 내용 |
 |---|---|
-| Intro | 사이트 이름 + 슬로건, 움직이는 파형 그래픽 |
+| Intro | 슬로건 → 로고 순차 등장, 움직이는 파형, 반짝이는 + 배경 |
 | Philosophy | 가치관 소개 문구 |
-| Discography | 연도별 작업물 그리드, 커버에 커서를 올리면 참여 트랙·담당 작업 표시 |
+| Discography | 작업물 그리드, 커버에 커서를 올리면 참여 트랙·담당 작업 표시 |
 | Contact | 사이트 내 문의 양식 |
 
 ## 파일
@@ -28,7 +28,7 @@ assets/images/covers/   앨범 커버 이미지
    ```js
    { artist: "LOCO", album: "앨범명", tracks: "Tr.3,4", role: "Mix & Master", year: 2026, cover: "assets/images/covers/파일명.jpg", link: "" },
    ```
-   연도 탭은 자동으로 생깁니다.
+   연도 탭은 꺼져 있으며, `js/config.js`의 `showYearTabs`를 `true`로 바꾸면 연도별로 나뉩니다.
 
 ## 문의 양식
 - `js/config.js`의 `formEndpoint`가 비어 있으면, 제출 시 작성 내용이 채워진 메일 앱이 열립니다.
