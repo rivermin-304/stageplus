@@ -119,7 +119,7 @@
   const grid = $("#disco-grid");
   const tabs = $("#year-tabs");
   tabs.hidden = !cfg.showYearTabs;
-  const years = [...new Set(works.map((w) => w.year))].sort((a, b) => b - a);
+  const years = [...new Set(works.map((w) => w.year).filter(Boolean))].sort((a, b) => b - a);
 
   const hue = (str) => [...str].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7);
 
@@ -153,7 +153,7 @@
       if (i) title.appendChild(document.createElement("br"));
       title.appendChild(document.createTextNode(line));
     });
-    const date = document.createElement("span"); date.className = "date"; date.textContent = w.year;
+    const date = document.createElement("span"); date.className = "date"; date.textContent = w.year || "";
     info.append(artist, title, date);
 
     a.append(fig, info);
