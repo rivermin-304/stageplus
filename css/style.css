@@ -83,7 +83,7 @@ main { -webkit-tap-highlight-color: transparent; }
 .intro-eq {
   position: absolute; bottom: 112px; left: 50%; transform: translateX(-50%);
   display: flex; gap: 5px; align-items: flex-end; height: 28px;
-  opacity: 0; animation: fadeIn 1s 4.2s forwards;
+  opacity: 0; animation: fadeIn 1s 5.8s forwards;
 }
 .intro-eq span {
   width: 4px; height: 100%; background: var(--blue-soft); border-radius: 2px;
@@ -98,21 +98,25 @@ main { -webkit-tap-highlight-color: transparent; }
   font-family: var(--font-brand); font-size: clamp(15px, 1.8vw, 24px); font-weight: 400;
   color: rgba(255, 255, 255, 0.82); letter-spacing: 0.01em;
 }
-.intro-slogan span { display: inline-block; opacity: 0; transform: translateX(-50px); animation: sloganIn 0.9s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
-.intro-slogan span:last-child { transform: translateX(50px); }
-@keyframes sloganIn { to { opacity: 1; transform: none; } }
-/* 등장 순서: 슬로건이 양옆에서(0.3초) → 큰 +가 돌며 등장해 로고의 + 자리로(1.2초)
-   → 거기서 STAGE PLUS가 펼쳐짐(2.85초) → SOUNDLAB(3.5초) → 이퀄라이저·버튼(4.2초) */
+/* 첫 줄: 단어가 하나씩 차례로 또렷해지며 등장 (단어 간격 0.6초) */
+.intro-slogan span { display: inline-block; opacity: 0; transform: translateY(22px); filter: blur(8px); animation: sloganIn 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.intro-slogan span:nth-child(1) { animation-delay: 0.4s; }
+.intro-slogan span:nth-child(2) { animation-delay: 1s; }
+.intro-slogan span:nth-child(3) { animation-delay: 1.6s; }
+.intro-slogan span:nth-child(4) { animation-delay: 2.2s; }
+@keyframes sloganIn { to { opacity: 1; transform: none; filter: none; } }
+/* 등장 순서: 슬로건이 한 단어씩(0.4초~) → 큰 +가 돌며 등장해 로고의 + 자리로(2.8초)
+   → 거기서 STAGE PLUS가 펼쳐짐(4.45초) → SOUNDLAB(5.1초) → 이퀄라이저·버튼(5.8초) */
 .intro-logo { width: min(480px, 72vw, 56vh); margin: clamp(18px, 3vh, 32px) auto 0; }
 .intro-logo img { width: 100%; height: auto; }
 .logo-stage { position: relative; display: block; }
-.logo-stage img { clip-path: circle(0% at 10.6% 80.5%); animation: logoUnfold 1s 2.85s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+.logo-stage img { clip-path: circle(0% at 10.6% 80.5%); animation: logoUnfold 1s 4.45s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
 @keyframes logoUnfold { to { clip-path: circle(125% at 10.6% 80.5%); } }
 /* 로고 속 +와 정확히 겹치는 자리에 놓고, 가운데로 옮겨 키운 상태에서 시작 */
 .logo-plus {
   position: absolute; left: 0; top: 61.6%; width: 21.2%; height: 37.8%; background: #fff; opacity: 0;
   clip-path: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%);
-  animation: plusIn 1.7s 1.2s linear both, plusOut 0.2s 3.8s linear forwards;
+  animation: plusIn 1.7s 2.8s linear both, plusOut 0.2s 5.4s linear forwards;
 }
 @keyframes plusIn {
   0% { opacity: 0; transform: translate(186%, -67%) rotate(-180deg) scale(0); animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
@@ -121,13 +125,13 @@ main { -webkit-tap-highlight-color: transparent; }
   100% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
 }
 @keyframes plusOut { from { opacity: 1; } to { opacity: 0; } }
-.intro-logo .logo-lab { margin-top: 4.5%; clip-path: inset(-2% 100% -2% 0); transform: translateX(-20px); animation: labIn 0.9s 3.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.intro-logo .logo-lab { margin-top: 4.5%; clip-path: inset(-2% 100% -2% 0); transform: translateX(-20px); animation: labIn 0.9s 5.1s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
 @keyframes labIn { to { clip-path: inset(-2% 0 -2% 0); transform: none; } }
 .scroll-down {
   position: absolute; bottom: 44px; left: 50%; transform: translateX(-50%);
   font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase;
   padding: 12px 26px; border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 999px;
-  opacity: 0; animation: fadeIn 1s 4.2s forwards; transition: background 0.2s, color 0.2s;
+  opacity: 0; animation: fadeIn 1s 5.8s forwards; transition: background 0.2s, color 0.2s;
 }
 .scroll-down:hover { background: #fff; color: #000; }
 @keyframes fadeIn { to { opacity: 1; } }
