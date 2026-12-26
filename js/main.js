@@ -149,9 +149,10 @@
     info.className = "disco-info";
     const artist = document.createElement("p"); artist.className = "artist"; artist.textContent = w.artist;
     const title = document.createElement("h3"); title.className = "album-title";
-    [w.album, w.tracks, w.role].filter(Boolean).forEach((line, i) => {
-      if (i) title.appendChild(document.createElement("br"));
-      title.appendChild(document.createTextNode(line));
+    title.textContent = w.album;
+    [w.tracks, w.role].filter(Boolean).forEach((line) => {
+      const d = document.createElement("span"); d.className = "detail"; d.textContent = line;
+      title.appendChild(d);
     });
     const date = document.createElement("span"); date.className = "date"; date.textContent = w.year || "";
     info.append(artist, title, date);
@@ -160,6 +161,19 @@
     li.appendChild(a);
     grid.appendChild(li);
   });
+
+  // 글이 칸을 넘치는 작업물만 글자와 여백을 조금씩 줄여서 맞춤
+  const fitInfo = () => grid.querySelectorAll(".disco-info").forEach((el) => {
+    el.style.removeProperty("--k"); el.style.removeProperty("padding");
+    for (let k = 1; k > 0.76 && el.scrollHeight > el.clientHeight; k -= 0.04) {
+      el.style.padding = "5px 4px";
+      el.style.setProperty("--k", k.toFixed(2));
+    }
+  });
+  fitInfo();
+  document.fonts?.ready.then(fitInfo);
+  let fitTimer;
+  window.addEventListener("resize", () => { clearTimeout(fitTimer); fitTimer = setTimeout(fitInfo, 150); });
 
   // 터치 기기: 탭하면 정보 표시, 다시 탭하거나 바깥을 탭하면 닫힘 (링크가 있는 작업물은 두 번째 탭에서 링크로 이동)
   // (아이폰 사파리는 document에 걸면 빈 곳 탭이 전달되지 않아 main에 연결)

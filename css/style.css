@@ -184,9 +184,12 @@ main { -webkit-tap-highlight-color: transparent; }
   padding: 14px 10px; text-align: center; background: rgba(0, 0, 0, 0.45);
   opacity: 0; transition: opacity 0.45s ease;
 }
-.disco-info .artist { font-size: 12px; font-weight: 600; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.85); }
-.disco-info .album-title { font-size: clamp(13px, 1.1vw, 16px); font-weight: 700; line-height: 1.35; }
-.disco-info .date { font-size: 12px; color: rgba(255, 255, 255, 0.7); }
+.disco-info .artist, .disco-info .album-title, .disco-info .detail { text-wrap: balance; }
+/* --k: 글이 길어 칸을 넘칠 때 main.js가 줄이는 글자 배율 */
+.disco-info .artist { font-size: calc(12px * var(--k, 1)); line-height: 1.3; font-weight: 600; letter-spacing: 0.02em; color: rgba(255, 255, 255, 0.85); }
+.disco-info .album-title { font-size: calc(clamp(13px, 1.1vw, 16px) * var(--k, 1)); font-weight: 700; line-height: 1.3; }
+.disco-info .detail { display: block; margin-top: 0.15em; font-size: 0.86em; font-weight: 500; color: rgba(255, 255, 255, 0.85); }
+.disco-info .date { font-size: calc(12px * var(--k, 1)); line-height: 1.3; color: rgba(255, 255, 255, 0.7); }
 .disco-card:focus-visible figure, .disco-card.touched figure { filter: blur(6px) brightness(0.55); transform: scale(1.06); }
 .disco-card:focus-visible .disco-info, .disco-card.touched .disco-info { opacity: 1; }
 /* 터치 기기는 탭한 뒤에도 hover가 남아 정보가 안 닫히므로, 마우스가 있는 기기에만 적용 */
@@ -308,8 +311,8 @@ main { -webkit-tap-highlight-color: transparent; }
   .discography, .contact { padding: 100px 0 110px; }
   .disco-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .disco-info { padding: 8px 6px; }
-  .disco-info .artist, .disco-info .date { font-size: 10px; }
-  .disco-info .album-title { font-size: 11px; }
+  .disco-info .artist, .disco-info .date { font-size: calc(10px * var(--k, 1)); }
+  .disco-info .album-title { font-size: calc(11.5px * var(--k, 1)); }
   .ph-title { font-size: 11px; }
   .form-grid { grid-template-columns: 1fr; }
   .btn-submit { width: 100%; }
